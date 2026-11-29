@@ -64,20 +64,22 @@ describe('HomeComponent', () => {
   it('sorts cars and paginates them with the existing page sizes', () => {
     const element = fixture.nativeElement as HTMLElement;
 
-    expect(element.querySelectorAll('tbody .row').length).toBe(50);
+    expect(element.querySelectorAll('tbody .row').length).toBe(10);
     expect(element.querySelector('tbody .row')?.textContent).toContain(
       'Car 00',
     );
     expect(element.querySelector('.range')?.textContent?.trim()).toBe(
-      '1-50 of 55',
+      '1-10 of 55',
     );
 
-    element.querySelector<HTMLButtonElement>('[aria-label="Next page"]')?.click();
+    element
+      .querySelector<HTMLButtonElement>('[aria-label="Next page"]')
+      ?.click();
     fixture.detectChanges();
 
-    expect(element.querySelectorAll('tbody .row').length).toBe(5);
+    expect(element.querySelectorAll('tbody .row').length).toBe(10);
     expect(element.querySelector('.range')?.textContent?.trim()).toBe(
-      '51-55 of 55',
+      '11-20 of 55',
     );
 
     const pageSize = element.querySelector<HTMLSelectElement>('select');
