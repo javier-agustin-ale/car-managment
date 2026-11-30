@@ -10,11 +10,13 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { take } from 'rxjs';
 import { Car } from '../../../interfaces/car.interface';
 import { CarService } from '../../../services/car/car.service';
+import { MileagePipe } from '../../../pipes/mileage.pipe';
 
 @Component({
   selector: 'app-details.component',
   templateUrl: './details.component.html',
   styleUrl: './details.component.scss',
+  imports: [MileagePipe],
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: true,
 })

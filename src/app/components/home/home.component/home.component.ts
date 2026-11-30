@@ -11,11 +11,12 @@ import { Router } from '@angular/router';
 import { NEVER, Observable, take } from 'rxjs';
 import { Car } from '../../../interfaces/car.interface';
 import { CarService } from '../../../services/car/car.service';
+import { MileagePipe } from '../../../pipes/mileage.pipe';
 import { NewCarDialog } from '../../new-car/new-car-dialog/new-car-dialog';
 
 @Component({
   selector: 'app-home',
-  imports: [CommonModule, NewCarDialog],
+  imports: [CommonModule, MileagePipe, NewCarDialog],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
   providers: [CarService],
