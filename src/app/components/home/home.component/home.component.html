@@ -1,7 +1,7 @@
 <div class="container">
   <div class="title-container">
     <div class="name">
-      <h2>Cars DKV</h2>
+      <h2>Cars Manager</h2>
     </div>
     <div class="new-car-container">
       <button class="new-car-button" type="button" (click)="addNewCar()">
@@ -48,18 +48,20 @@
         </tbody>
       </table>
 
-      <div class="paginator" aria-label="Vehicle list pagination">
+      <nav class="paginator" aria-label="Vehicle list pagination">
         <label class="page-size">
-          Items per page
-          <select
-            [value]="pageSize()"
-            (change)="changePageSize($event)"
-            aria-label="Items per page"
-          >
-            @for (size of pageSizeOptions; track size) {
-              <option [value]="size">{{ size }}</option>
-            }
-          </select>
+          <span>Items per page:</span>
+          <span class="page-size-select">
+            <select
+              [value]="pageSize()"
+              (change)="changePageSize($event)"
+              aria-label="Items per page"
+            >
+              @for (size of pageSizeOptions; track size) {
+                <option [value]="size">{{ size }}</option>
+              }
+            </select>
+          </span>
         </label>
         <span class="range"
           >{{ rangeStart() }}-{{ rangeEnd() }} of {{ cars().length }}</span
@@ -71,7 +73,9 @@
             [disabled]="pageIndex() === 0"
             (click)="goToFirstPage()"
           >
-            First
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m18 6-6 6 6 6M6 5v14" />
+            </svg>
           </button>
           <button
             type="button"
@@ -79,7 +83,9 @@
             [disabled]="pageIndex() === 0"
             (click)="goToPreviousPage()"
           >
-            Previous
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m15 6-6 6 6 6" />
+            </svg>
           </button>
           <button
             type="button"
@@ -87,7 +93,9 @@
             [disabled]="pageIndex() >= pageCount() - 1"
             (click)="goToNextPage()"
           >
-            Next
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m9 6 6 6-6 6" />
+            </svg>
           </button>
           <button
             type="button"
@@ -95,10 +103,12 @@
             [disabled]="pageIndex() >= pageCount() - 1"
             (click)="goToLastPage()"
           >
-            Last
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m6 6 6 6-6 6m12-13v14" />
+            </svg>
           </button>
         </div>
-      </div>
+      </nav>
     </div>
   }
 </div>

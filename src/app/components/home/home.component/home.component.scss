@@ -87,40 +87,89 @@
   display: flex;
   justify-content: flex-end;
   align-items: center;
-  gap: 16px;
-  padding: 10px;
-  background: #dddede;
+  gap: 18px;
+  min-height: 56px;
+  padding: 6px 16px;
+  border: 1px solid #dbdbdb;
+  border-radius: 0 0 8px 8px;
+  background: #e2e5e5;
   color: #4d4f52;
 }
 
 .page-size {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 12px;
+  white-space: nowrap;
 }
 
-.page-size select,
-.pagination-buttons button {
-  padding: 6px 8px;
+.page-size-select {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.page-size-select::after {
+  position: absolute;
+  right: 14px;
+  width: 0;
+  height: 0;
+  border-top: 6px solid currentColor;
+  border-right: 5px solid transparent;
+  border-left: 5px solid transparent;
+  content: "";
+  pointer-events: none;
+}
+
+.page-size select {
+  min-width: 72px;
+  height: 36px;
+  padding: 0 36px 0 14px;
+  appearance: none;
   border: 1px solid #aeb3b9;
   border-radius: 4px;
-  background-color: #fff;
+  background: #fff;
   color: inherit;
   font: inherit;
+  cursor: pointer;
 }
 
 .pagination-buttons {
   display: inline-flex;
-  gap: 4px;
+  align-items: center;
+  gap: 8px;
 }
 
 .pagination-buttons button {
+  display: inline-grid;
+  width: 30px;
+  height: 32px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
   cursor: pointer;
+}
+
+.pagination-buttons svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+  stroke-width: 2.5;
+}
+
+.pagination-buttons button:hover:not(:disabled) {
+  background: rgb(77 79 82 / 10%);
 }
 
 .pagination-buttons button:disabled {
   cursor: default;
-  opacity: 0.5;
+  opacity: 0.45;
 }
 
 .loading-bar {
@@ -181,9 +230,10 @@
     flex-wrap: wrap;
     justify-content: center;
     gap: 10px;
+    padding: 8px 12px;
   }
 
-  .pagination-buttons button {
-    padding: 6px;
+  .pagination-buttons {
+    gap: 8px;
   }
 }
