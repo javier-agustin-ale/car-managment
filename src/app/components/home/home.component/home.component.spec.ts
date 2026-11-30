@@ -104,4 +104,22 @@ describe('HomeComponent', () => {
 
     expect(router.navigate).toHaveBeenCalledWith(['/car', '0']);
   });
+
+  it('formats mileage with English grouping and handles zero and missing values', () => {
+    carsSubject.next([
+      createCar(1500),
+      { ...createCar(0), mileage: 0 },
+      { ...createCar(1), mileage: null },
+    ]);
+    fixture.detectChanges();
+
+    const mileageCells = Array.from(
+      (fixture.nativeElement as HTMLElement).querySelectorAll(
+        'tbody tr td:last-child',
+      ),
+      (cell) => cell.textContent?.trim(),
+    );
+
+    expect(mileageCells).toEqual(['0 km', '-', '1,500 km']);
+  });
 });

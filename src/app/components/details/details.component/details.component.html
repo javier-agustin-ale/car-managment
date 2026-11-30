@@ -32,7 +32,7 @@
             <td>{{ car.type }}</td>
             <td>{{ car.vin }}</td>
             <td>{{ car.color ? car.color : "-" }}</td>
-            <td>{{ car.mileage ? car.mileage : "-" }}</td>
+            <td>{{ car.mileage | mileage }}</td>
           </tr>
         }
       </tbody>

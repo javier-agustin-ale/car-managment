@@ -36,7 +36,7 @@
               <td>{{ car.name }}</td>
               <td>{{ car.manufacturer }}</td>
               <td>{{ car.model }}</td>
-              <td>{{ car.mileage ? car.mileage : "-" }}</td>
+              <td>{{ car.mileage | mileage }}</td>
             </tr>
           } @empty {
             <tr>

@@ -55,4 +55,19 @@ describe('DetailsComponent', () => {
     expect(element.querySelector('tbody')?.textContent).toContain(car.manufacturer);
     expect(element.querySelector('tbody')?.textContent).toContain(car.model);
   });
+
+  it('formats mileage with English grouping and handles zero and missing values', () => {
+    const element = fixture.nativeElement as HTMLElement;
+    const mileageCell = element.querySelector('tbody tr td:last-child');
+
+    expect(mileageCell?.textContent?.trim()).toBe('12,000 km');
+
+    fixture.componentInstance.cars.set([{ ...car, mileage: 0 }]);
+    fixture.detectChanges();
+    expect(mileageCell?.textContent?.trim()).toBe('0 km');
+
+    fixture.componentInstance.cars.set([{ ...car, mileage: null }]);
+    fixture.detectChanges();
+    expect(mileageCell?.textContent?.trim()).toBe('-');
+  });
 });
